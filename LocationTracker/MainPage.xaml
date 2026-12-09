@@ -1,0 +1,79 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<!-- Main screen: the heat map fills the page; a bar at the bottom starts/stops tracking. -->
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:controls="clr-namespace:LocationTracker.Controls"
+             x:Class="LocationTracker.MainPage"
+             Title="Location Tracker">
+
+    <Grid RowDefinitions="*,Auto">
+
+        <!-- The extended .NET MAUI Map (see Controls/HeatMap.cs). -->
+        <controls:HeatMap x:Name="HeatMapView"
+                          Grid.Row="0"
+                          MapType="Street"
+                          IsZoomEnabled="True"
+                          IsScrollEnabled="True"
+                          ShowPath="True"
+                          HeatOpacity="0.6" />
+
+        <!-- Heat scale legend. (The map itself shows the "© OpenStreetMap contributors" credit.) -->
+        <Border Grid.Row="0"
+                BackgroundColor="#E6FFFFFF"
+                StrokeThickness="0"
+                Padding="8,6"
+                Margin="10"
+                HorizontalOptions="End"
+                VerticalOptions="Start">
+            <Border.StrokeShape>
+                <RoundRectangle CornerRadius="8" />
+            </Border.StrokeShape>
+            <VerticalStackLayout Spacing="3">
+                <Label Text="Time spent" FontSize="11" FontAttributes="Bold" TextColor="#222222" />
+                <BoxView HeightRequest="8" WidthRequest="110" CornerRadius="4">
+                    <BoxView.Background>
+                        <LinearGradientBrush StartPoint="0,0" EndPoint="1,0">
+                            <GradientStop Color="#0033FF" Offset="0.0" />
+                            <GradientStop Color="#00D9FF" Offset="0.25" />
+                            <GradientStop Color="#1AD91A" Offset="0.5" />
+                            <GradientStop Color="#FFD900" Offset="0.75" />
+                            <GradientStop Color="#E60D0D" Offset="1.0" />
+                        </LinearGradientBrush>
+                    </BoxView.Background>
+                </BoxView>
+                <Grid ColumnDefinitions="*,*">
+                    <Label Text="less" FontSize="10" TextColor="#444444" />
+                    <Label Grid.Column="1" Text="more" FontSize="10" TextColor="#444444" HorizontalOptions="End" />
+                </Grid>
+            </VerticalStackLayout>
+        </Border>
+
+        <!-- Controls -->
+        <Grid Grid.Row="1"
+              ColumnDefinitions="*,Auto,Auto"
+              ColumnSpacing="8"
+              Padding="12,10"
+              BackgroundColor="{StaticResource Primary}">
+            <Label x:Name="StatusLabel"
+                   Text="Loading saved locations..."
+                   TextColor="White"
+                   FontSize="14"
+                   VerticalOptions="Center"
+                   LineBreakMode="WordWrap" />
+            <Button x:Name="TrackButton"
+                    Grid.Column="1"
+                    Text="Start tracking"
+                    Clicked="OnTrackClicked"
+                    BackgroundColor="White"
+                    TextColor="{StaticResource Primary}"
+                    FontAttributes="Bold" />
+            <Button Grid.Column="2"
+                    Text="Clear"
+                    Clicked="OnClearClicked"
+                    BackgroundColor="Transparent"
+                    BorderColor="White"
+                    BorderWidth="1"
+                    TextColor="White" />
+        </Grid>
+    </Grid>
+</ContentPage>
